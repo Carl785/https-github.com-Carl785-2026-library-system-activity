@@ -42,23 +42,14 @@ You can also open it explicitly:
 
 http://localhost/NexusClass_XAMPP_HTML_Index/index.html
 
+7. Select Create one on the login page to register as a student or teacher.
+
 IMPORTANT
 ---------
 
 Do NOT double-click index.html from Windows Explorer using file://
 
 Use localhost through XAMPP because the login form connects to PHP and MySQL.
-
-DEMO ACCOUNTS
--------------
-
-Teacher
-Email: teacher@example.com
-Password: password
-
-Student
-Email: student@example.com
-Password: password
 
 MAIN FILES
 ----------
@@ -108,7 +99,6 @@ index.html
       20-30  Build the welcome card for students and teachers.
       33-59  Send the email and password by POST to login.php for verification.
       62-65  Send new users to the account registration page.
-      68-78  Show the sample account details created by the SQL seed.
 
 login.php
         3-9  Load the shared code and send signed-in users straight to the dashboard.
@@ -246,9 +236,8 @@ assets/style.css
     130-137  Give each assignment and submission status a recognizable badge.
     139-151  Style the due date, grade, submitted answer, and other detail panels.
     154-161  Stack navigation and columns on smaller screens.
-    164-180  Style the demo account box on the public login page.
 
-DATABASE SCHEMA AND DEMO RECORDS
+DATABASE SCHEMA
 
 database.sql
         2-6  Create or select the NexusClass database with Unicode encoding.
@@ -261,6 +250,3 @@ database.sql
      89-102  Store materials with an optional uploaded file path or external URL.
     105-119  Allow one submission per student and assignment and record its status.
     122-133  Allow one grade per submission, with a score and feedback from the teacher.
-    139-141  Add the two demo accounts using the sample password hash.
-    144-149  Create the demo classes and enroll the demo student.
-    152-159  Add example announcements and assignments with relative due dates.

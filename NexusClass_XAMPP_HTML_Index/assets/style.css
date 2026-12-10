@@ -159,22 +159,3 @@ textarea{min-height:120px;resize:vertical}
   .class-hero,.page-head{align-items:flex-start;flex-direction:column}
   .form-row{grid-template-columns:1fr}
 }
-
-/* Style the demo account box on the public login page. */
-.demo-login-box{
-  margin-top:22px;
-  padding:16px;
-  border:1px solid var(--border);
-  background:#f8f9ff;
-  border-radius:14px;
-  font-size:.9rem;
-}
-.demo-login-box strong{
-  display:block;
-  margin-bottom:8px;
-}
-.demo-login-box p{
-  margin:8px 0 0;
-  color:var(--muted);
-  line-height:1.5;
-}
