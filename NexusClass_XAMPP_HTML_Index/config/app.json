@@ -1,0 +1,15 @@
+{
+  "app_name": "Nexus Class",
+  "tagline": "Simple classroom management for students and teachers",
+  "max_upload_mb": 10,
+  "allowed_extensions": [
+    "pdf",
+    "docx",
+    "pptx",
+    "txt",
+    "png",
+    "jpg",
+    "jpeg"
+  ],
+  "timezone": "Asia/Manila"
+}

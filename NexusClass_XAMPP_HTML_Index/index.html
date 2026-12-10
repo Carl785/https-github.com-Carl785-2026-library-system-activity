@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<!-- Load the shared stylesheet and set up the browser tab and mobile viewport. -->
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nexus Class - Login</title>
+    <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<!-- Show the site name and link it to this home page. -->
+<header class="topbar">
+    <div class="brand">
+        <a href="index.html">Nexus Class</a>
+    </div>
+</header>
+
+<!-- Build the welcome card for students and teachers. -->
+<main class="container">
+    <section class="auth-wrap">
+        <div class="auth-card">
+
+            <div class="logo-mark">NC</div>
+
+            <h1>Welcome to Nexus Class</h1>
+
+            <p class="muted">
+                Sign in as a student or teacher to access your classroom.
+            </p>
+
+            <!-- Send the email and password by POST to login.php for verification. -->
+            <form action="login.php" method="POST" class="form-stack">
+
+                <label>
+                    Email
+                    <input
+                        type="email"
+                        name="email"
+                        placeholder="you@example.com"
+                        required
+                    >
+                </label>
+
+                <label>
+                    Password
+                    <input
+                        type="password"
+                        name="password"
+                        placeholder="Enter your password"
+                        required
+                    >
+                </label>
+
+                <button class="btn btn-primary" type="submit">
+                    Log In
+                </button>
+
+            </form>
+
+            <!-- Send new users to the account registration page. -->
+            <p class="auth-switch">
+                No account yet?
+                <a href="register.php">Create one</a>
+            </p>
+
+            <!-- Show the sample account details created by the SQL seed. -->
+            <div class="demo-login-box">
+                <strong>Demo Accounts</strong>
+                <p>
+                    Teacher: teacher@example.com<br>
+                    Password: password
+                </p>
+                <p>
+                    Student: student@example.com<br>
+                    Password: password
+                </p>
+            </div>
+
+        </div>
+    </section>
+</main>
+
+<footer class="footer">
+    Nexus Class • Student & Teacher Classroom System
+</footer>
+
+</body>
+</html>
