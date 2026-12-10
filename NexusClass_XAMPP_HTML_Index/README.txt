@@ -51,12 +51,32 @@ Do NOT double-click index.html from Windows Explorer using file://
 
 Use localhost through XAMPP because the login form connects to PHP and MySQL.
 
+PASSWORD RESET
+--------------
+
+For an existing installation, import migrations/001_password_reset_tokens.sql
+in phpMyAdmin. The migration can be run again and preserves existing accounts
+and classroom data. database.sql is for a fresh setup and recreates the tables.
+
+Choose Forgot password? on the login page and enter your registered email.
+On localhost, open %TEMP%\nexusclass-reset-mail in File Explorer. Open the
+message addressed to you in a text editor and follow its reset link. Links
+expire after 30 minutes, and changing the password signs out older sessions.
+
+For email delivery, configure PHP mail() in XAMPP and set these environment
+variables for Apache:
+
+NEXUSCLASS_BASE_URL     Your application's full HTTPS URL, including its folder
+NEXUSCLASS_RESET_FROM   The sender address authorized by your mail service
+
 MAIN FILES
 ----------
 
 index.html             Main HTML login page
 login.php              PHP login processor
 register.php           Registration
+forgot_password.php    Password reset request form
+reset_password.php     Set a new password from a reset link
 dashboard.php          Dashboard
 class.php              Class page
 assignment.php         Assignment page
@@ -98,15 +118,16 @@ index.html
       13-17  Show the site name and link it to this home page.
       20-30  Build the welcome card for students and teachers.
       33-59  Send the email and password by POST to login.php for verification.
-      62-65  Send new users to the account registration page.
+         61  Link to password reset.
+      63-67  Send new users to the account registration page.
 
 login.php
         3-9  Load the shared code and send signed-in users straight to the dashboard.
       12-19  Read and validate the email and password from the login form.
-      22-29  Use a prepared query to find the account by email.
-      32-42  Check the password hash, start the signed-in session, or show an error.
-      45-59  Render the fallback login page and submit new attempts to this route.
-      62-93  Show the fields expected by the POST handler and links to home and registration.
+      22-31  Use a prepared query to find the account and password version by email.
+      33-44  Check the password hash, start the signed-in session, or show an error.
+      46-61  Render the fallback login page and submit new attempts to this route.
+      63-97  Show the login fields and links to password reset, home, and registration.
 
 register.php
         3-7  Load the shared code and redirect users who already signed in.
@@ -203,15 +224,15 @@ config/helpers.php
        8-13  Read app.json for the name, upload rules, and timezone. The README lists its exact settings lines.
       16-18  Escape values before inserting them into HTML.
       21-24  Send a redirect header and stop processing the current request.
-      27-41  Check that the user is signed in and enforce an expected role when required.
-      44-50  Read the signed-in user's ID and role from the session.
-      53-68  Create a session token and verify it on form requests that call verify_csrf().
-      71-81  Store a message in the session, display it once, and then clear it.
-      84-86  Generate the eight-character join code used for a new class.
-      89-92  Convert a stored assignment status into a styled label.
-     95-112  Check whether a file was included and enforce the configured size and extension rules.
-    115-125  Generate a safe filename, store the file in its uploads folder, and return its relative path.
-    128-137  Check teacher ownership or student enrollment before serving protected class features.
+      27-60  Check the user's session and password version and enforce any required role.
+      63-69  Read the signed-in user's ID and role from the session.
+      72-87  Create a session token and verify it on form requests that call verify_csrf().
+     90-100  Store a message in the session, display it once, and then clear it.
+    103-105  Generate the eight-character join code used for a new class.
+    108-111  Convert a stored assignment status into a styled label.
+    114-131  Check whether a file was included and enforce the configured size and extension rules.
+    133-144  Generate a safe filename, store the file in its uploads folder, and return its relative path.
+    146-157  Check teacher ownership or student enrollment before serving protected class features.
 
 config/database.php
         3-9  Set the local XAMPP database details and build the PDO connection string.
@@ -241,12 +262,13 @@ DATABASE SCHEMA
 
 database.sql
         2-6  Create or select the NexusClass database with Unicode encoding.
-       9-18  Reset the application tables before recreating the schema.
-      21-28  Store account details, password hashes, and roles in users.
-      31-42  Connect each class to its teacher and give it a unique join code.
-      45-55  Link students to classes and allow each student to join a class once.
-      58-68  Store teacher announcements and relate them to classrooms.
-      71-86  Store class assignments, deadlines, points, and optional attachments.
-     89-102  Store materials with an optional uploaded file path or external URL.
-    105-119  Allow one submission per student and assignment and record its status.
-    122-133  Allow one grade per submission, with a score and feedback from the teacher.
+       9-19  Reset the application tables before recreating the schema.
+      22-29  Store account details, password hashes, and roles in users.
+      32-39  Store reset token hashes, expiration times, and password versions.
+      42-53  Connect each class to its teacher and give it a unique join code.
+      56-66  Link students to classes and allow each student to join a class once.
+      69-79  Store teacher announcements and relate them to classrooms.
+      82-97  Store class assignments, deadlines, points, and optional attachments.
+    100-113  Store materials with an optional uploaded file path or external URL.
+    116-130  Allow one submission per student and assignment and record its status.
+    133-144  Allow one grade per submission, with a score and feedback from the teacher.

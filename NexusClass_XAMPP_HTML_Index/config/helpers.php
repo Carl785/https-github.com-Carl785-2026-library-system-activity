@@ -25,7 +25,26 @@ function redirect(string $url): void {
 
 // Check that the user is signed in and enforce an expected role when required.
 function is_logged_in(): bool {
-    return !empty($_SESSION['user']);
+    global $pdo;
+
+    if (empty($_SESSION['user'])) {
+        return false;
+    }
+
+    $stmt = $pdo->prepare("
+        SELECT COALESCE(r.password_version, 0)
+        FROM users u
+        LEFT JOIN password_reset_tokens r ON r.user_id = u.id
+        WHERE u.id = ?
+    ");
+    $stmt->execute([$_SESSION['user']['id']]);
+    $version = $stmt->fetchColumn();
+    if ($version !== false && (int)$version === (int)($_SESSION['user']['password_version'] ?? 0)) {
+        return true;
+    }
+
+    unset($_SESSION['user']);
+    return false;
 }
 
 function require_login(): void {
@@ -60,8 +79,8 @@ function csrf_token(): string {
 function verify_csrf(): void {
     if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $sent = $_POST['csrf_token'] ?? '';
-        if (!$sent || !hash_equals($_SESSION['csrf_token'] ?? '', $sent)) {
-            http_response_code(419);
+        if (!is_string($sent) || $sent === '' || !hash_equals($_SESSION['csrf_token'] ?? '', $sent)) {
+            http_response_code(403);
             exit('Invalid or expired form token. Refresh the page and try again.');
         }
     }
