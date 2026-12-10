@@ -20,11 +20,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     // Use a prepared query to find the account by email.
     $stmt = $pdo->prepare("
-        SELECT u.id, u.name, u.email, u.password_hash, u.role,
-               COALESCE(r.password_version, 0) AS password_version
-        FROM users u
-        LEFT JOIN password_reset_tokens r ON r.user_id = u.id
-        WHERE u.email = ?
+        SELECT id, name, email, password_hash, role
+        FROM users
+        WHERE email = ?
         LIMIT 1
     ");
     $stmt->execute([$email]);
@@ -86,8 +84,6 @@ page_top('Login');
             </button>
 
         </form>
-
-        <p class="auth-switch"><a href="forgot_password.php">Forgot password?</a></p>
 
         <p class="auth-switch">
             <a href="index.html">← Back to home</a>

@@ -7,7 +7,6 @@ USE nexus_class;
 
 -- Reset the application tables before recreating the schema.
 SET FOREIGN_KEY_CHECKS = 0;
-DROP TABLE IF EXISTS password_reset_tokens;
 DROP TABLE IF EXISTS grades;
 DROP TABLE IF EXISTS submissions;
 DROP TABLE IF EXISTS materials;
@@ -26,16 +25,6 @@ CREATE TABLE users (
     password_hash VARCHAR(255) NOT NULL,
     role ENUM('student','teacher') NOT NULL,
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
-) ENGINE=InnoDB;
-
--- Keep one reset link and the current sign-in version for each account.
-CREATE TABLE password_reset_tokens (
-    user_id INT UNSIGNED PRIMARY KEY,
-    token_hash CHAR(64) CHARACTER SET ascii COLLATE ascii_bin UNIQUE,
-    expires_at DATETIME NOT NULL,
-    password_version INT UNSIGNED NOT NULL DEFAULT 0,
-    CONSTRAINT fk_password_reset_user
-        FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
 ) ENGINE=InnoDB;
 
 -- Connect each class to its teacher and give it a unique join code.
